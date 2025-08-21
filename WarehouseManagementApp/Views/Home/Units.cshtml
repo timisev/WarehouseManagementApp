@@ -1,0 +1,21 @@
+﻿@model IEnumerable<UnitsOfMeasurement>
+
+<h2>Единицы измерения</h2>
+
+<a asp-action="AddUnits" class="btn btn-success mb-4">Добавить</a>
+
+<table class="table table-bordered tabletable-striped">
+    <thead>
+        <tr>
+            <td>Наименование</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

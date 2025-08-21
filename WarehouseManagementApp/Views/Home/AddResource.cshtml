@@ -1,0 +1,14 @@
+﻿@model Resource
+
+<h2>Ресурсы</h2>
+
+<form asp-controller="Home" asp-action="AddResource" method="post">
+    <button class="btn btn-success" style="margin-top:10px;margin-bottom:10px;">Сохранить</button>
+
+    <input type="hidden" asp-for="Id" />
+    <div class="m-2">
+        <label asp-for="Name">Наименование</label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+</form>

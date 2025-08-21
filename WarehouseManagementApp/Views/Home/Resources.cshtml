@@ -1,0 +1,8 @@
+﻿@model IEnumerable<Resource>
+
+<h2>Ресурсы</h2>
+
+<a asp-action="AddResource" class="btn btn-success mb-4">Добавить</a>
+<a asp-action="Archive" class="btn btn-warning mb-4">К архиву</a>
+
+@Html.Partial("ResourceSummary", Model)

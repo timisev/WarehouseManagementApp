@@ -1,0 +1,17 @@
+﻿@model IEnumerable<Resource>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <td>Наименование</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

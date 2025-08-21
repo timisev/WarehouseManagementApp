@@ -1,0 +1,70 @@
+﻿@model IEnumerable<ReceivingResource>
+
+<h1>Поступление</h1>
+
+<form asp-action="Receipts" method="get">
+    <div class="row">
+        <div class="col">Период</div>
+        <div class="col">Номер поступление</div>
+        <div class="col">Ресурс</div>
+        <div class="col">Единица измерения</div>
+    </div>
+    <div class="row"> 
+        <div class="col input-group">
+            <input type="date" name="date1" class="form-control" />
+            <input type="date" name="date2" class="form-control" />
+        </div>
+        <div class="col"> 
+            <select class="form-select" name="number">
+                <option value="@null">Выберите</option>
+                @foreach (var rd in ViewBag.receiptDocuments)
+                {
+                    <option value="@rd.Number">@rd.Number</option>
+                }
+            </select>
+        </div>
+        <div class="col"> 
+            <select class="form-select" name="resource">
+                <option value="@null">Выберите</option>
+                @foreach (var r in ViewBag.recources)
+                {
+                    <option value="@r.Name">@r.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col"> 
+            <select class="form-select" name="unit">
+                <option value="@null">Выберите</option>
+                @foreach (var u in ViewBag.units)
+                {
+                    <option value="@u.Name">@u.Name</option>
+                }
+            </select>
+        </div>
+    </div>
+    <button class="btn btn-primary" style="margin-bottom:20px;margin-top:20px;">Применить</button>
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <td>Номер</td>
+            <td>Дата</td>
+            <td>Ресурс</td>
+            <td>Единица измерения</td>
+            <td>Количество</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.ReceiptDocument.Number</td>
+                <td>@r.ReceiptDocument.Date</td>
+                <td>@r.Resource.Name</td>
+                <td>@r.UnitsOfMeasurement.Name</td>
+                <td>@r.Quantity</td>    
+            </tr>
+        }
+    </tbody>
+</table>
